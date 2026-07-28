@@ -6,8 +6,10 @@
 <br>
 
 ## 개발 환경
-- PostgreSQL
+- SQLite
+    - PostgreSQL을 사용하려 했으나 관리자 권한 이슈로 설치가 불가능해, 기본으로 내장된 SQLite 사용
 - DBeaver
+    - DB 조작 GUI 툴
 - VSCode
 - Figma
 <br>
@@ -88,7 +90,7 @@
     - **habit_id:**  습관 id (`FK` / `int` )
     - **target_date**: 목표 날짜(`date`)
     - **status**: 달성 여부(`varchar(20)`)
-        - SUCCESS(성공), FAIL(실패), SKIP(스킵), SCHEDULED(예정)
+        - SUCCESS(성공), FAIL(실패), SKIP(의도적인 건너뛰기, 예외처리), SCHEDULED(예정)
             - SCHEDULED: 습관 기록 미체크 하루 지날 시 자동 FAIL 처리
     - **created_at**: 생성 시간 (`datetime`)
 
@@ -97,8 +99,9 @@
     - **habit_id:**  습관 id (`FK` / `int` )
     - **wish**: 소망(목표) (`text`)
     - **outcome**: 결과(기대하는 긍정적 결과) (`text`)
-    - **obstacle_tag_id**: 예상되는 가장 큰 장애물(`FK` / `int`)
+    - **obstacle_tag_id**: 예상되는 가장 큰 장애물(`FK` / `null` / `int`)
     - **custom_obstacle_text**: 장애물 직접 입력 (`null / text`)
+        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
     - **plan_Action**: If-Then(그 장애물이 나타났을 때 어떻게 행동할 것인지) 대처 계획 (`text`)
     - **version**: woop 현재 버전 (`int`)
     - **created_at**: 생성 시간 (`datetime`)
@@ -119,10 +122,12 @@
 - `abc_retrospectives` : ABC(선행사건 - 행동/생각 - 결과) 모델 기반 회고, 습관 fail 시 생성
     - **id** : 기본키  (`PK` / `int` / `auto_increment`)
     - **habit_log_id:**  습관 로그 id (`FK` / `int` )
-    - **antecedent_tag_id**: 실패하게 된 선행 사건(`FK` / `int)`
+    - **antecedent_tag_id**: 실패하게 된 선행 사건(`FK` / `null` / `int)`
     - **custom_antecedent_text**: 선행 사건 직접 입력 (`null / text`)
-    - **behavior_tag_id**: 실패 후 든 생각(`FK` / `int)`
+        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
+    - **behavior_tag_id**: 실패 후 든 생각(`FK` / `null` / `int)`
     - **custom_behavior_text**: 생각 직접 입력 (`null / text`)
+        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
     - **feedback_text**: A(선행사건), B(행동/생각)를 바탕으로 분석한 통계 및 피드백 (`null / text`)
         - 일단은 조건부템플릿 분기처리, 이후 LLM 도입
     - **created_at**: 생성 시간 (`datetime`)

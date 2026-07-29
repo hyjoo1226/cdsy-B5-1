@@ -141,3 +141,4 @@
     - **created_at**: 생성 시간 (`datetime`)
 
 ### 4. ERD
+<img width="1253" height="906" alt="ERD" src="https://github.com/user-attachments/assets/0a471c3e-c17d-4fe6-8b6e-002ad9e6f9ed" />

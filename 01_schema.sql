@@ -105,7 +105,7 @@ CREATE TABLE woops (
     habit_id INTEGER NOT NULL,
     wish TEXT NOT NULL,
     outcome TEXT NOT NULL,
-    obstacle_tag_id INTEGER NULL,
+    obstacle_tag_id INTEGER NOT NULL,
     custom_obstacle_text TEXT NULL,
     plan_action TEXT NOT NULL, 
     version INTEGER NOT NULL DEFAULT 1,
@@ -113,11 +113,6 @@ CREATE TABLE woops (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE,
     FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id),
-    CHECK (
-        (obstacle_tag_id IS NOT NULL AND custom_obstacle_text IS NULL) 
-        OR 
-        (obstacle_tag_id IS NULL AND custom_obstacle_text IS NOT NULL)
-    )
 );
 
 
@@ -130,7 +125,7 @@ CREATE TABLE woop_histories (
     habit_id INTEGER NOT NULL,
     wish TEXT NOT NULL,
     outcome TEXT NOT NULL,
-    obstacle_tag_id INTEGER NULL,
+    obstacle_tag_id INTEGER NOT NULL,
     custom_obstacle_text TEXT NULL,
     plan_action TEXT NOT NULL,
     version INTEGER NOT NULL,
@@ -138,11 +133,6 @@ CREATE TABLE woop_histories (
     FOREIGN KEY (woop_id) REFERENCES woops(id) ON DELETE CASCADE,
     FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE,
     FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id),
-    CHECK (
-        (obstacle_tag_id IS NOT NULL AND custom_obstacle_text IS NULL) 
-        OR 
-        (obstacle_tag_id IS NULL AND custom_obstacle_text IS NOT NULL)
-    )
 );
 
 
@@ -152,9 +142,9 @@ CREATE TABLE woop_histories (
 CREATE TABLE abc_retrospectives (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     habit_log_id INTEGER NOT NULL,
-    antecedent_tag_id INTEGER NULL,
+    antecedent_tag_id INTEGER NOT NULL,
     custom_antecedent_text TEXT NULL,
-    behavior_tag_id INTEGER NULL,
+    behavior_tag_id INTEGER NOT NULL,
     custom_behavior_text TEXT NULL,
     feedback_text TEXT NULL, 
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -162,14 +152,4 @@ CREATE TABLE abc_retrospectives (
     FOREIGN KEY (habit_log_id) REFERENCES habit_logs(id) ON DELETE CASCADE,
     FOREIGN KEY (antecedent_tag_id) REFERENCES tags(id),
     FOREIGN KEY (behavior_tag_id) REFERENCES tags(id),
-    CHECK (
-        (antecedent_tag_id IS NOT NULL AND custom_antecedent_text IS NULL) 
-        OR 
-        (antecedent_tag_id IS NULL AND custom_antecedent_text IS NOT NULL)
-    ),
-    CHECK (
-        (behavior_tag_id IS NOT NULL AND custom_behavior_text IS NULL) 
-        OR 
-        (behavior_tag_id IS NULL AND custom_behavior_text IS NOT NULL)
-    )
 );

@@ -73,6 +73,7 @@
     - **frequency_days**: 요일 선택(`null` /`varchar(20)`)
         - 1, 2, 3, 4, 5, 6, 7 숫자로 요일 표기
     - **frequency_count**: 주당 횟수(`null` /`int`)
+        - WEEKLY_COUNT인 경우만
     - **start_date:** 시작일  (`date`)
     - **end_date:** 종료일  (`null / date`)
         - null이면 무기한
@@ -99,9 +100,8 @@
     - **habit_id:**  습관 id (`FK` / `int` )
     - **wish**: 소망(목표) (`text`)
     - **outcome**: 결과(기대하는 긍정적 결과) (`text`)
-    - **obstacle_tag_id**: 예상되는 가장 큰 장애물(`FK` / `null` / `int`)
+    - **obstacle_tag_id**: 예상되는 가장 큰 장애물(`FK` / `int`)
     - **custom_obstacle_text**: 장애물 직접 입력 (`null / text`)
-        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
     - **plan_Action**: If-Then(그 장애물이 나타났을 때 어떻게 행동할 것인지) 대처 계획 (`text`)
     - **version**: woop 현재 버전 (`int`)
     - **created_at**: 생성 시간 (`datetime`)
@@ -122,12 +122,10 @@
 - `abc_retrospectives` : ABC(선행사건 - 행동/생각 - 결과) 모델 기반 회고, 습관 fail 시 생성
     - **id** : 기본키  (`PK` / `int` / `auto_increment`)
     - **habit_log_id:**  습관 로그 id (`FK` / `int` )
-    - **antecedent_tag_id**: 실패하게 된 선행 사건(`FK` / `null` / `int)`
+    - **antecedent_tag_id**: 실패하게 된 선행 사건(`FK` / `int)`
     - **custom_antecedent_text**: 선행 사건 직접 입력 (`null / text`)
-        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
-    - **behavior_tag_id**: 실패 후 든 생각(`FK` / `null` / `int)`
+    - **behavior_tag_id**: 실패 후 든 생각(`FK` / `int)`
     - **custom_behavior_text**: 생각 직접 입력 (`null / text`)
-        - 둘 다 null인 상황 방지하기 위해 CHECK 제약 조건 추가해야 함
     - **feedback_text**: A(선행사건), B(행동/생각)를 바탕으로 분석한 통계 및 피드백 (`null / text`)
         - 일단은 조건부템플릿 분기처리, 이후 LLM 도입
     - **created_at**: 생성 시간 (`datetime`)

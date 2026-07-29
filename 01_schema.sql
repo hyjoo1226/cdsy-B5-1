@@ -112,7 +112,7 @@ CREATE TABLE woops (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE,
-    FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id),
+    FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id)
 );
 
 
@@ -122,7 +122,6 @@ CREATE TABLE woops (
 CREATE TABLE woop_histories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     woop_id INTEGER NOT NULL,
-    habit_id INTEGER NOT NULL,
     wish TEXT NOT NULL,
     outcome TEXT NOT NULL,
     obstacle_tag_id INTEGER NOT NULL,
@@ -131,8 +130,7 @@ CREATE TABLE woop_histories (
     version INTEGER NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (woop_id) REFERENCES woops(id) ON DELETE CASCADE,
-    FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE,
-    FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id),
+    FOREIGN KEY (obstacle_tag_id) REFERENCES tags(id)
 );
 
 
@@ -151,5 +149,5 @@ CREATE TABLE abc_retrospectives (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (habit_log_id) REFERENCES habit_logs(id) ON DELETE CASCADE,
     FOREIGN KEY (antecedent_tag_id) REFERENCES tags(id),
-    FOREIGN KEY (behavior_tag_id) REFERENCES tags(id),
+    FOREIGN KEY (behavior_tag_id) REFERENCES tags(id)
 );

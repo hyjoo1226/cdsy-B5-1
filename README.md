@@ -110,7 +110,6 @@
 - `woop_histories` : WOOP 변경 이력
     - **id** : 기본키  (`PK` / `int` / `auto_increment`)
     - **woop_id:**  woop id (`FK` / `int` )
-    - **habit_id:**  습관 id (`FK` / `int` )
     - **wish**: 소망(목표) (`text`)
     - **outcome**: 결과(기대하는 긍정적 결과) (`text`)
     - **obstacle_tag_id**: 예상되는 가장 큰 장애물(`FK` / `int`)

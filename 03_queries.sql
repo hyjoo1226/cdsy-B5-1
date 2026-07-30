@@ -82,7 +82,7 @@ GROUP BY status;
 -- 10. 특정 유저의 습관별 성공률 조회
 SELECT 
     habit_id,
-    AVG(CASE WHEN status = 'SUCCESS' OR status = 'SKIP' THEN 1 ELSE 0 END) * 1.0 AS success_rate
+    AVG(CASE WHEN status = 'SUCCESS' OR status = 'SKIP' THEN 1 ELSE 0 END) AS success_rate
 FROM habit_logs
 WHERE user_id = 1
 GROUP BY habit_id;
